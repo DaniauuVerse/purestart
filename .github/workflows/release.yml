@@ -36,7 +36,8 @@ jobs:
           npm test
 
       - name: Build Windows Installer & Portable EXE
-        run: npm run build && npx electron-builder --win nsis portable -c.win.signAndEditExecutable=true
+        shell: bash
+        run: npm run build && npx electron-builder --win nsis portable --publish never -c.win.signAndEditExecutable=true
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
